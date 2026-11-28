@@ -13,7 +13,15 @@ Early prototype. It does **not** automatically recover an exact sampler project 
 - Python 3.10 or newer
 - FFmpeg (recommended for reading more audio formats)
 
-Install from the repository directory:
+## Installation
+
+On Windows Command Prompt:
+
+```bat
+git clone https://github.com/BR3XALITYalt/UnsampleMe.git & cd UnsampleMe & python -m pip install -e .
+```
+
+Or install from an already-cloned repository:
 
 ```bash
 python -m pip install -e .
