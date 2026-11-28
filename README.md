@@ -13,13 +13,19 @@ Early prototype. It does **not** automatically recover an exact sampler project 
 - Python 3.10 or newer
 - FFmpeg (recommended for reading more audio formats)
 
-Install:
+Install from the repository directory:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
 ## Usage
+
+```bash
+unsampleme source.wav finished_track.wav --output matches.json
+```
+
+Or run as a Python module:
 
 ```bash
 python -m unsampleme source.wav finished_track.wav --output matches.json
@@ -36,7 +42,7 @@ Options:
 --output matches.json     Output JSON path
 ```
 
-A ratio above `1.0` means the source is played faster; below `1.0` means slower. The reported source and track times are approximate feature-alignment positions, not sample-accurate boundaries.
+A ratio above `1.0` means the source is played faster; below `1.0` means slower. The reported track times are approximate feature-alignment positions, not sample-accurate boundaries.
 
 ## Output
 
