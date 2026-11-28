@@ -7,6 +7,7 @@ from typing import Any
 
 import librosa
 import numpy as np
+from scipy.signal import correlate
 
 
 def _features(path: str | Path, sr: int, hop_length: int) -> np.ndarray:
@@ -78,10 +79,11 @@ def find_matches(
         query_norm = np.linalg.norm(query, axis=0, keepdims=True)
         query = query / np.maximum(query_norm, 1e-8)
 
-        # Sliding mean cosine similarity, computed with FFT correlation.
+        # FFT-based valid correlation avoids the quadratic cost of a naive
+        # sliding dot product for long samples and full songs.
         scores = np.zeros(track_frames - query_len + 1, dtype=np.float64)
         for channel in range(query.shape[0]):
-            valid = np.correlate(track[channel], query[channel], mode="valid")
+            valid = correlate(track[channel], query[channel], mode="valid", method="fft")
             scores += valid
         scores /= query.shape[0] * query_len
 
