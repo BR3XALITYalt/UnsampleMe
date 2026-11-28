@@ -85,7 +85,12 @@ def find_matches(
         for channel in range(query.shape[0]):
             valid = correlate(track[channel], query[channel], mode="valid", method="fft")
             scores += valid
-        scores /= query.shape[0] * query_len
+
+        # Each frame's chroma vector has unit length. The summed channel
+        # products are therefore already one dot product per frame; divide
+        # by the number of frames only, not by the 12 feature channels again.
+        scores /= query_len
+        scores = np.clip(scores, -1.0, 1.0)
 
         # Keep local peaks for this tempo ratio.
         if scores.size == 1:
